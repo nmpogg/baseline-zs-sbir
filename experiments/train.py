@@ -13,7 +13,7 @@ from pytorch_lightning.callbacks import ModelCheckpoint, EarlyStopping
 from torch.utils.data import DataLoader
 
 from experiments.options import parser
-from src.model import SGSPLModel
+from src.model import BaselineModel
 from src.dataset_retrieval import TrainDataset, ValDataset
 from src.utils import CustomProgressBar
 
@@ -49,7 +49,7 @@ def main():
         num_workers = opts.num_workers
     )
 
-    model = SGSPLModel(opts, seen_class_names=seen_class_names)
+    model = BaselineModel(opts, seen_class_names=seen_class_names)
 
     logger = TensorBoardLogger(save_dir=opts.log_dir)
 

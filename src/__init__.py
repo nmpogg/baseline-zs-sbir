@@ -1,1 +1,1 @@
-from .model import SGSPLModel
+from .model import CLIPATModel

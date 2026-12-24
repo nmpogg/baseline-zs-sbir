@@ -21,8 +21,8 @@ def retrieval_precision(preds, target, top_k):
 
 @torch.no_grad()
 def compute_retrieval_metrics(
-    sk_feats:   torch.Tensor,   # [Nq, D] — query sketch features (normalised)
-    ph_feats:   torch.Tensor,   # [Ng, D] — gallery photo features (normalised)
+    sk_feats:   torch.Tensor,   # [Nq, D] — query sketch features
+    ph_feats:   torch.Tensor,   # [Ng, D] — gallery photo features
     sk_labels:  torch.Tensor,   # [Nq]    — query class indices
     ph_labels:  torch.Tensor,   # [Ng]    — gallery class indices
     map_k:      int  = None,
@@ -69,7 +69,6 @@ def compute_retrieval_metrics_batched(
     if batch_size <= 0:
         raise ValueError('batch_size must be positive')
 
-    # The existing metric uses cosine_similarity even for normalized embeddings.
     sk_feats = F.normalize(sk_feats.float(), dim=-1, eps=1e-8)
     ph_feats = F.normalize(ph_feats.float(), dim=-1, eps=1e-8)
     sk_labels = sk_labels.to(sk_feats.device)
