@@ -1,1 +1,1 @@
-from .model import CLIPATModel
+from .model import BaselineModel
